@@ -54,17 +54,17 @@ services:
       - RABBITMQ_URL=amqp://rabbitmq:5672
 
   redis:
-    image: redis:alpine
+    image: redis:7-alpine
     ports: 
       - "6379:6379"
 
   rabbitmq: 
-    image: rabbitmq:3-management
+    image: rabbitmq:3.12-management-alpine
     ports: 
       - "5672:5672"
       - "15672:15672"
     healthcheck:
-      test: ["cmd", "rabbitmq-diagnostics", " -q", "ping"]
+      test: ["CMD", "rabbitmq-diagnostics", " -q", "ping"]
       interval: 30s
       timeout: 10s
       retries: 5

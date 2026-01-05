@@ -127,7 +127,7 @@ const refreshTokenController = async(req, res)=>{
     // check if the inputed rferesh Token is in existence of has not expired
     const existingToken = await RefreshToken.findOne({token: refreshToken})
 
-     if(!existingToken || existingToken.expiresAt < new Date()){
+     if(!existingToken || existingToken.expiredAt < new Date()){
       logger.warn('Existing Token not Found')
       return res.status(401).json({
         success: false,
